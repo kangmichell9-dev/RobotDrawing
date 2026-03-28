@@ -203,7 +203,7 @@ export default function Game1({ onBack }) {
                 style={{ backgroundColor: 'var(--color-blue)', width: '100%' }}
                 onClick={handleNextInstruction}
               >
-                다음 명령 듣기
+                다음 명령 보기
               </button>
             ) : (
               <div style={{ color: 'var(--color-green)', fontSize: '1.5rem', fontWeight: 'bold' }}>
@@ -243,7 +243,13 @@ export default function Game1({ onBack }) {
 
       {showModal && (
         <div className="modal-overlay">
-          <div className="modal-content pop-in">
+          <div className="modal-content pop-in" style={{ position: 'relative' }}>
+            <button 
+              onClick={() => setShowModal(false)}
+              style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer' }}
+            >
+              ❌
+            </button>
             <h2 className="modal-title">정말 잘 그렸어요!</h2>
             <div className="modal-message">내 그림과 로봇의 완성 그림을 비교해 볼까요?</div>
 

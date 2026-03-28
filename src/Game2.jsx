@@ -17,6 +17,8 @@ export default function Game2({ onBack }) {
   const [showModal, setShowModal] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [answerGrid, setAnswerGrid] = useState([]);
+  const [gems, setGems] = useState(0);
+  const [clearedLevels, setClearedLevels] = useState(new Set());
 
   const levelData = LEVELS.find(l => l.id === currentLevel);
 
@@ -64,6 +66,15 @@ export default function Game2({ onBack }) {
     setShowModal(true);
 
     if (correct) {
+      if (!clearedLevels.has(currentLevel)) {
+        setClearedLevels(prev => {
+          const newSet = new Set(prev);
+          newSet.add(currentLevel);
+          return newSet;
+        });
+        setGems(prev => prev + 1);
+      }
+
       confetti({
         particleCount: 150,
         spread: 80,
@@ -83,9 +94,12 @@ export default function Game2({ onBack }) {
 
   return (
     <div className="game-wrapper">
-      <div className="top-bar">
-        <button className="btn btn-reset" onClick={onBack}>⬅️ 메인으로</button>
-        <h2 className="game-title">로봇화가 2: 기호로 그리기</h2>
+      <div style={{ width: '100%', marginBottom: '20px' }}>
+        <div className="top-bar" style={{ marginBottom: '5px' }}>
+          <button className="btn btn-reset" onClick={onBack}>메인으로</button>
+          <h2 className="game-title">로봇화가 2: 기호로 그리기</h2>
+        </div>
+        <div className="gem-counter" style={{ textAlign: 'right', fontSize: '1.5rem', fontWeight: 'bold' }}>획득 보석 💎 {gems}</div>
       </div>
 
       <div className="level-selector">
@@ -145,15 +159,21 @@ export default function Game2({ onBack }) {
           </div>
 
           <div className="action-buttons">
-            <button className="btn btn-reset" onClick={initLevel}>다시하기 🗑️</button>
-            <button className="btn btn-check" onClick={checkAnswer}>정답 확인 ✨</button>
+            <button className="btn btn-reset" onClick={initLevel}>다시하기</button>
+            <button className="btn btn-check" onClick={checkAnswer}>정답 확인</button>
           </div>
         </div>
       </div>
 
       {showModal && (
         <div className="modal-overlay">
-          <div className="modal-content pop-in">
+          <div className="modal-content pop-in" style={{ position: 'relative' }}>
+            <button 
+              onClick={() => setShowModal(false)}
+              style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer' }}
+            >
+              ❌
+            </button>
             <h2 className="modal-title">{isCorrect ? '정답입니다! 🎉' : '아쉬워요! 다시 해볼까요? 🤔'}</h2>
             <div className="modal-message">
               {isCorrect
@@ -214,11 +234,7 @@ export default function Game2({ onBack }) {
             </div>
 
             <div className="action-buttons" style={{ justifyContent: 'center' }}>
-              {isCorrect && currentLevel < 10 ? (
-                <button className="btn btn-check" onClick={() => { setShowModal(false); nextLevel(); }}>다음 단계로 ➡️</button>
-              ) : (
-                <button className="btn btn-reset" onClick={() => setShowModal(false)}>닫기 ❌</button>
-              )}
+              <button className="btn btn-check" onClick={() => { setShowModal(false); nextLevel(); }}>다음 단계로</button>
             </div>
           </div>
         </div>
